@@ -20,17 +20,29 @@ async function stats(db,json){
  <p>Toshkent vaqti bo‘yicha oxirgi 30 faol kun. Kunlik hisobga bir brauzer turli kunlarda qayta kirishi mumkin.</p>
  <a href="/stats">Yangilash</a> &nbsp; <a href="/api/stats">JSON ma’lumotlar</a></html>`);
 }
+const pagesOrigin='https://azimjon7.github.io';
 export default {async fetch(request,env){
+ const pages=request.headers.get('Origin')===pagesOrigin;
+ const response=await processRequest(request,env,pages);
+ if(pages){
+   response.headers.set('Access-Control-Allow-Origin',pagesOrigin);
+   response.headers.set('Vary','Origin');
+ }
+ return response;
+}};
+async function processRequest(request,env,pages){
  const u=new URL(request.url),p=u.pathname;
  if(request.method==='GET' && (p==='/stats'||p==='/api/stats'))return stats(env.DB,p==='/api/stats');
- const old=(request.headers.get('Cookie')||'').match(/(?:^|;\s*)ps_trial=([0-9a-f-]{36})(?:$|;)/)?.[1];
- if(request.method==='GET'&&p==='/')return send(PAGE,200,old?'':crypto.randomUUID());
+ const cookieId=(request.headers.get('Cookie')||'').match(/(?:^|;\s*)ps_trial=([0-9a-f-]{36})(?:$|;)/)?.[1];
+ if(request.method==='GET'&&p==='/')return send(PAGE,200,cookieId?'':crypto.randomUUID());
  if(!['/predict','/label'].includes(p))return send({error:'Not found'},404);
  if(request.method!=='POST')return send({error:'Use POST'},405);
- if(request.headers.get('Origin')!==u.origin || !request.headers.get('Content-Type')?.startsWith('application/json'))return send({error:'Use the form'},403);
+ if(pages ? !request.headers.get('Content-Type')?.startsWith('text/plain') : (request.headers.get('Origin')!==u.origin || !request.headers.get('Content-Type')?.startsWith('application/json')))return send({error:'Use the form'},403);
  if(Number(request.headers.get('Content-Length'))>12000)return send({error:'Too large'},413);
  const body=await request.json().catch(()=>null);
  if(!body)return send({error:'Invalid JSON'},400);
+ if(pages&&!/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/.test(body.visitor))return send({error:'Missing browser ID'},400);
+ const old=pages?body.visitor:cookieId;
  if(p==='/predict'){
   if(typeof body.text!=='string'||body.text.length>1600)return send({error:'Invalid title'},400);
   let r;try{r=infer(body.text.trim())}catch{return send({error:'Unsupported role'},400)}
@@ -43,4 +55,4 @@ export default {async fetch(request,env){
  if(!old||typeof id!=='string'||(!level&&pay===null)||!['',...D.classes].includes(level)||(pay!==null&&!(Number.isFinite(pay)&&pay>=0.5&&pay<=150)))return send({error:'Check feedback'},400);
  const result=await env.DB.prepare('UPDATE events SET label_level=?,label_salary=?,label_time=? WHERE id=? AND visitor=? AND label_time IS NULL').bind(level||null,pay,stamp(),id,old).run();
  return result.meta.changes===1?send({saved:true}):send({error:'Unknown or already labelled'},409);
-}};
+}
