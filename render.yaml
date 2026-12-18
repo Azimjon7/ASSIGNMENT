@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: payscope-azimjon
+    runtime: python
+    region: frankfurt
+    plan: free
+    branch: main
+    autoDeployTrigger: "off"
+    buildCommand: python -m pip install -r requirements.txt 'psycopg[binary]==3.3.10'
+    startCommand: uvicorn render_app:api --host 0.0.0.0 --port $PORT --no-access-log
+    healthCheckPath: /healthz
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.11"
+      - key: OPENBLAS_NUM_THREADS
+        value: "1"
+      - key: OMP_NUM_THREADS
+        value: "1"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: payscope-azimjon-db
+          property: connectionString
+
+databases:
+  - name: payscope-azimjon-db
+    region: frankfurt
+    plan: free
+    ipAllowList: []
