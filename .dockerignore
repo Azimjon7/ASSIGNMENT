@@ -1,0 +1,12 @@
+.env
+.git
+__pycache__/
+*.db
+*.db-*
+.venv/
+evidence/
+.openai/
+*.env
+.env.*
+.ipynb_checkpoints/
+*.pem
