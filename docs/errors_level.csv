@@ -1,0 +1,21 @@
+id,day,title,skills,pay,role,level,salary,predicted,fold_start,confidence,error,cause,note
+131327399,2026-03-18,Middle Data Analyst,,,Analytics,Middle,,Senior,2026-03-13,0.9706494392063791,1,missing feature,No skill list
+131148137,2026-03-12,Senior .NET Developer,Обучение и развитие; ASP.NET; Git; SQL; Linux; С#; Автоматизация процессов; Docker; Kafka; RabbitMQ; Redis; SaaS; Architecture; Entity Framework; ASP.NET Core,20 000 000 – 45 000 000 UZS,Backend,Senior,32.5,Middle,2026-03-08,0.950777580219383,1,other,Inspect overlap across levels
+131187209,2026-03-13,Intern IT consulting,Английский язык; SQL; Python; Информационные технологии; Подготовка презентаций; MS Excel; Аналитический склад ума; Деловая коммуникация,,IT services,Junior,,Senior,2026-03-13,0.9390008358501747,1,other,Inspect overlap across levels
+130995150,2026-03-05,Разработчик Bitrix / Bitrix24 (Middle),,,Software,Middle,,Senior,2026-03-03,0.8981946287961196,1,missing feature,No skill list
+130941537,2026-03-03,Middle Java-разработчик,Java; Spring Boot; PostgreSQL,2 000 – 2 500 USD,Backend,Middle,27.441,Senior,2026-03-03,0.8980060145108326,1,other,Inspect overlap across levels
+130379523,2026-03-13,Middle Machine Learning Engineer,,,Data science,Middle,,Senior,2026-03-13,0.8961779949344034,1,missing feature,No skill list
+131323960,2026-03-18,Strong Middle IT Product Manager,,15 000 000 UZS,IT services,Middle,15.0,Senior,2026-03-13,0.8717024727358312,1,missing feature,No skill list
+131035611,2026-03-06,Middle Backend разработчик,Проектный менеджмент; Разработка бизнес-требований; Планирование бюджета; Жизненный цикл команды; Управление конфликтами; Разработка технических заданий,1 000 – 1 500 USD,Backend,Middle,15.245,Senior,2026-03-03,0.8664283271663805,1,other,Inspect overlap across levels
+131008477,2026-03-05,IT рекрутер (Middle),,,IT services,Middle,,Senior,2026-03-03,0.8559201141226819,1,missing feature,No skill list
+122797553,2026-03-12,"Senior Backend-разработчик (Node.js, Nest.js)",,,Backend,Senior,,Middle,2026-03-08,0.8523080705337186,1,missing feature,No skill list
+130952939,2026-03-04,Backend-разработчик (Middle+),,,Backend,Middle,,Senior,2026-03-03,0.8411083939502503,1,missing feature,No skill list
+130950109,2026-03-04,Middle Fullstack JavaScript Developer,JavaScript; React; Tailwind CSS; Docker; Английский язык; PHP,2 200 – 3 000 USD,Software,Middle,31.7096,Senior,2026-03-03,0.8136989288648122,1,other,Inspect overlap across levels
+131288229,2026-03-17,Стажер-аналитик,,,Analytics,Junior,,Senior,2026-03-13,0.8036790820813948,1,missing feature,No skill list
+130936063,2026-03-03,UX/UI Product Design Intern,UX; Figma; Miro; UI; CustDev; Customer Journey Mapping; Usability; User Experience; Прототипирование; User Interface,,IT services,Junior,,Senior,2026-03-03,0.7999999999999999,1,other,Inspect overlap across levels
+130993475,2026-03-05,Middle System Analyst (Системный аналитик),SQL; UML; Atlassian Jira; Анализ требований; User Story; Agile; Git; Системный анализ; BPMN; Atlassian Confluence; Use case; Draw.io,,Analytics,Middle,,Senior,2026-03-03,0.7939604039636443,1,other,Inspect overlap across levels
+131036584,2026-03-06,Middle Backend (Laravel) разработчик,PHP; Laravel; SQL; PostgreSQL; Git; Docker,800 – 1 000 USD,Backend,Middle,10.9764,Senior,2026-03-03,0.6980732502999211,1,other,Inspect overlap across levels
+131208495,2026-03-13,Senior python разработчик (контрактник),,,Backend,Senior,,Middle,2026-03-13,0.6831673762665529,1,missing feature,No skill list
+130491921,2026-03-18,UX/UI Middle Designer,UI; UX,,IT services,Middle,,Senior,2026-03-13,0.6555372888314104,1,other,Inspect overlap across levels
+127249680,2026-03-07,.NET Developer (middle),C#; ASP.NET; MS SQL Server; .NET Framework; SQL,,Backend,Middle,,Senior,2026-03-03,0.6065355281442935,1,other,Inspect overlap across levels
+130371016,2026-03-04,QA engineer (middle),,,Testing,Middle,,Senior,2026-03-03,0.5781026704079865,1,missing feature,No skill list

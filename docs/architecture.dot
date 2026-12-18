@@ -1,0 +1,8 @@
+digraph pay {
+ graph [rankdir=TB, bgcolor="white",pad=.24,nodesep=.4,ranksep=.4]
+ node [shape=box,style="rounded,filled",fillcolor="#e8f1ff",fontname="DejaVu Sans",color="#4372ae",fontcolor="#102957",margin=".18,.11"]
+ edge [color="#56728e",fontname="DejaVu Sans",fontsize=10]
+ archive [label="HH.uz archive"];jobs[label="SQLite vacancies"];train[label="train.py and three time folds"];v1[label="Frozen v1 models and metrics"];app[label="FastAPI"];web[label="Offline HTML"];log[label="SQLite predictions and reviews"];dash[label="Daily monitor"];new[label="Approved weekly import"];gate[label="Candidate on a new week"];store[label="Local browser history"];
+ hosted[label="Public Worker"];trial[label="D1 trial log"];stats[label="Aggregate statistics"];v1->hosted->trial->stats;
+ archive->jobs;new->jobs [label="when authorised"];jobs->train->v1;v1->web->store;v1->app->log->dash;jobs->gate;v1->gate;gate->app[style=dashed,label="only after both scores improve"];
+}
