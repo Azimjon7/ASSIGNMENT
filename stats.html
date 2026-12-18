@@ -1,0 +1,17 @@
+<!doctype html><html lang="uz"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PayScope · Sinov</title><style>body{font:16px/1.55 system-ui,sans-serif;color:#132443;background:#f2f5f9;margin:6vh auto;padding:0 16px;max-width:760px}a{color:#1556c4}h1{letter-spacing:-1px;font-size:clamp(26px,5vw,38px)}section{background:#102957;color:white;padding:24px;border-radius:18px}strong{font-size:48px;line-height:1.2}table{background:white;border-collapse:collapse;width:100%;font-size:clamp(12px,3vw,16px)}td,th{padding:10px 4px;text-align:right;border-bottom:1px solid #dbe2ec}td:first-child,th:first-child{text-align:left}p{color:#465570}progress{width:100%;accent-color:#60dcad;height:16px}</style>
+<a href="./">← PayScope</a><h1>Sinov natijalari</h1>
+<section aria-live="polite" id="info">Yuklanmoqda…</section>
+<p>Maqsad 10 kishiga sinatish. Faqat prognoz olgan brauzerlar sanaladi. Bir odam bir nechta qurilmada kirishi mumkin. Ishtirokchilar sonini alohida tasdiqlang.</p>
+<h2>Kunlik faollik</h2><table><thead><tr><th>Sana</th><th>Brauzer</th><th>Prognoz</th><th>Javob</th></tr></thead><tbody id="rows"></tbody></table>
+<p>Toshkent vaqti bo‘yicha oxirgi 30 faol kun. Bir brauzer boshqa kunda qayta hisoblanishi mumkin.</p>
+<a href="./stats.html">Yangilash</a><p>PayScope · Azimjon</p>
+<script>
+const info=document.getElementById('info'), rows=document.getElementById('rows');
+fetch("https://payscope-api.hamkorlab-4224.chatgpt.site/api/stats",{cache:'no-store',credentials:'omit'}).then(r=>r.json()).then(({total,days})=>{
+ const n=document.createElement('strong'); n.textContent=total.browsers;
+ const progress=document.createElement('progress');progress.max=10;progress.value=Math.min(total.browsers,10);
+ info.replaceChildren(n,' ta faol brauzer',progress,total.predictions+' ta prognoz va '+total.feedback+' ta javob');
+ for(let d of days){let tr=rows.insertRow();for(let value of [d.day,d.browsers,d.predictions,d.feedback])tr.insertCell().textContent=value}
+ if(!days.length){const cell=rows.insertRow().insertCell();cell.colSpan=4;cell.textContent='Hali prognoz olinmagan.'}
+}).catch(()=>info.textContent='Hisobni yuklab bo‘lmadi. Sahifani yangilang.');
+</script></html>
