@@ -1,6 +1,6 @@
 # Public trial · 18 December 2026
 
-[Try the live estimator](https://nurbek-payscope.hamkorlab-4224.chatgpt.site/) · [View statistics](https://nurbek-payscope.hamkorlab-4224.chatgpt.site/stats) · [Aggregate JSON](https://nurbek-payscope.hamkorlab-4224.chatgpt.site/api/stats)
+[Try the live estimator](https://azimjon7.github.io/ASSIGNMENT/) · [View statistics](https://azimjon7.github.io/ASSIGNMENT/stats.html)
 
 ## What to try
 
@@ -11,6 +11,6 @@
 
 ## What the figures mean
 
-The public Worker runs the frozen model on the server and saves successful estimates in D1. A cookie identifies the browser for 30 days. The table counts unique browser IDs, successful submissions and optional feedback. A visitor can switch devices or clear cookies. Multiple people can share one device. Obtain separate confirmation from each external participant and keep their names, responses and raw logs outside this repository.
+The public Worker runs the frozen model on the server and saves successful estimates in D1. A random identifier distinguishes the browser for 30 days. The table counts unique browser IDs, successful submissions and optional feedback. A visitor can switch devices or clear cookies. Multiple people can share one device. Obtain separate confirmation from each external participant and keep their names, responses and raw logs outside this repository.
 
 The site uses a historical job archive. User actions demonstrate usage. They do not supply a representative sample for measuring predictive quality on a new week of job postings. A separate authorized collection of fresh, labelled vacancies is required for that comparison.

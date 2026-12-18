@@ -1,5 +1,5 @@
 # PayScope | Machine learning final report
-Nurbek • Central Asian University • Project 5 • 18 December 2026
+Azimjon • Central Asian University • Project 5 • 18 December 2026
 
 ## 1. Client question
 Students and a campus career centre need to compare roles when an employer omits seniority or salary. The classification target is Junior, Middle or Senior. The regression target is the advertised salary in millions of UZS. An inflated estimate can discourage a suitable application or create unrealistic expectations. A low estimate can hide an opportunity. We give the classes equal weight through macro F1 and report mean absolute error in the same units as the offer.
@@ -55,4 +55,4 @@ Local automated tests checked duplicate IDs, label masking, malformed inputs, pr
 One source, short date coverage, ambiguous labels and very small salary samples restrict generalization. Four Junior listings had both labels. Counts refer only to selected keywords. A new collection should align skill extraction with the archive, record gross versus net pay and cover more regions before making stronger claims.
 
 ## 10. Contributions
-Nurbek is the named presenter. The prototype and supporting materials were prepared with AI assistance. No teammate history, course starter integration, teacher approval or user study is claimed.
+Azimjon is the named presenter. The prototype and supporting materials were prepared with AI assistance. No teammate history, course starter integration, teacher approval or user study is claimed.
