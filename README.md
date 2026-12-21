@@ -2,7 +2,9 @@
 
 A machine learning course project for exploring IT seniority and advertised salary in Uzbekistan. It works with archived vacancies, with English and Russian keywords. Salary estimates are exploratory.
 
-[Open PayScope](https://azimjon7.github.io/ASSIGNMENT/) · [See aggregate trial counts](https://azimjon7.github.io/ASSIGNMENT/stats.html)
+[Open PayScope](https://payscope-azimjon-bdi1.onrender.com/) · [See aggregate trial counts](https://payscope-azimjon-bdi1.onrender.com/stats)
+
+Choose an example to fill the job title and skills. Press **Estimate salary and level** to run the models and save a prediction. Editing the form or selecting a different example clears the last result. Select **UZ** for Uzbek. The [Render service](Render.md) uses FastAPI and PostgreSQL.
 
 ## Quick start
 
@@ -49,10 +51,10 @@ Use `docker compose up -d --build` for the local Python server with persistent m
 
 Only after authorized HH access, provide HH_TOKEN and HH_USER_AGENT as environment variables outside this repository. Review the [API terms](https://dev.hh.ru/admin/developer_agreement) first. Run `python weekly.py --fetch` on Monday to collect the preceding week. No scheduler is enabled by default. Require higher macro F1 and lower MAE on the same fresh week before selecting PAY_MODEL=v2 and restarting the Python service. Restore PAY_MODEL=v1 to roll back. The hosted site is pinned to the v1 export until redeployed.
 
-Developed for a university machine learning project by Azimjon with AI assistance. This repository does not claim participation records or live model-quality results.
+Developed for a university machine learning project by Azimjon and Azizullo Anvarjonov with AI assistance. This repository does not claim participation records or live model-quality results.
 
 
-## Rebuild the hosted version
+## Rebuild the separate D1 version
 
 Use Node.js 24 and Bash from the hosted directory. The project-specific deployment manifest and service credentials are excluded. Create the manifest for your own registered site with a D1 binding named DB.
 
@@ -67,4 +69,4 @@ node scripts/test.mjs
 
 The worker in dist/server/index.js includes the inference code and model parameters from worker/page.html. Apply drizzle/0000_events.sql once to a new D1 database through the deployment migration system. Bind it to the worker as DB and publish the built worker. Keep the database across releases. For a rollback, redeploy the previous version with its existing database and verify both the estimate form and /stats. For updates, refresh the exported data in worker/page.html before building. Offline and hosted histories are separate.
 
-To test from a phone, select a job example and press **Estimate salary and level**. Look for the green confirmation. The default preview does not generate a log entry. Open the trial statistics link above for the aggregate report. Confirm individual participants independently. The feedback form accepts known advertised values only. Use a temporary database for quality checks.
+For the public Render deployment, use the main link above. The separate D1 and offline versions store their own activity.

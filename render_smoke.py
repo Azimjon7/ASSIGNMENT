@@ -17,7 +17,11 @@ def main():
             from render_app import api,connection
             with TestClient(api,base_url="https://example.test") as a:
                 assert a.get("/healthz").json()["database"]=="PostgreSQL"
-                assert "Azizullo" in a.get("/").text
+                html = a.get("/").text
+                assert "Azizullo" in html and 'id="numbers" hidden' in html
+                example = html.split("function example(name){")[1].split("for(let k in examples)")[0]
+                assert "pending()" in example and "show(" not in example and "post(" not in example
+                assert "oninput=pending" in html
                 assert "stats.csv" in a.get("/stats").text
                 assert a.get("/api/stats").json()["total"]["predictions"]==0
                 assert a.post("/predict",json={"text":"Chef"}).status_code==422

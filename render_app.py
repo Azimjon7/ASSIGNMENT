@@ -42,15 +42,8 @@ async def lifespan(app):
     yield
 
 api = FastAPI(title="PayScope", lifespan=lifespan, docs_url=None, redoc_url=None)
-home = (ROOT / "hosted/worker/page.html").read_text(encoding="utf8")
-home = home.replace("Historical classroom demo by Azimjon.", "Presented by Azimjon and Azizullo Anvarjonov.")
-home = home.replace("Misolni tanlang va ko‘k tugmani bosing.", "Python yoki boshqa misolni tanlang va ko‘k tugmani bosing.")
-home = home.replace("Trial statistics ↗","Statistika ↗")
-dashboard = (ROOT / "stats.html").read_text(encoding="utf8")
-dashboard = re.sub(r'fetch\("https://[^"]+/api/stats"', 'fetch("/api/stats"', dashboard)
-dashboard = dashboard.replace("./stats.html", "/stats").replace("PayScope · Azimjon</p>", "PayScope · Azimjon va Azizullo Anvarjonov</p>")
-dashboard = dashboard.replace(">Yangilash</a>", '>Yangilash</a> · <a href="/stats.csv" download>CSV yuklash</a>')
-assert 'fetch("/api/stats"' in dashboard and "server=true" in home
+home = (ROOT / "web.html").read_text(encoding="utf-8")
+dashboard = home
 
 class Job(BaseModel):
     model_config = ConfigDict(extra="forbid")
